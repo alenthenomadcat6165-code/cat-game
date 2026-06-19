@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cat Cash Clicker</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Cat Cash Clicker</p>
+          <h1>Click the cat, earn money, buy upgrades, and rebirth for bigger rewards.</h1>
+        </div>
+        <div class="top-actions" aria-label="Game menu">
+          <button id="fishCoinsMenuButton" class="fish-coin-box" type="button" aria-live="polite">
+            <span class="fish-coin-icon">
+              <img src="assets/fish-coin.png" alt="">
+            </span>
+            <span>
+              <span>Fish Coins</span>
+              <strong id="fishCoinsText">0</strong>
+            </span>
+          </button>
+          <button id="skinsMenuButton" class="secondary-button" type="button">Skins</button>
+          <button id="upgradesMenuButton" class="secondary-button" type="button">Upgrades</button>
+          <button id="gamepassesMenuButton" class="secondary-button" type="button">Gamepasses</button>
+          <button id="achievementsMenuButton" class="secondary-button" type="button">Advancements</button>
+          <button id="testMenuButton" class="secondary-button" type="button">Test</button>
+          <button id="saveProgressButton" class="secondary-button" type="button">Save Progress</button>
+          <button id="deleteProgressButton" class="danger-button" type="button">Delete Progress</button>
+        </div>
+      </section>
+
+      <section class="game-grid" aria-label="Cat Cash Clicker game">
+        <div class="cat-zone">
+          <button id="catButton" class="cat-button" type="button" aria-label="Click the cat to earn money">
+            <img id="catImage" class="cat-image" src="assets/starter-cat.webp" alt="">
+          </button>
+          <div class="cat-copy">
+            <p id="skinNameText">Starter Cat</p>
+            <p id="clickHint">Left click the cat to make money.</p>
+          </div>
+        </div>
+
+        <aside class="stats-panel" aria-live="polite">
+          <div class="stat-block wide">
+            <span class="stat-label">Money</span>
+            <strong id="moneyText">$0</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Per Click</span>
+            <strong id="perClickText">$1</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Per Second</span>
+            <strong id="perSecondText">$0</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Multiplier</span>
+            <strong id="multiplierText">x1</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Rebirths</span>
+            <strong id="rebirthText">0</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Crit Chance</span>
+            <strong id="critChanceText">5%</strong>
+          </div>
+          <div class="stat-block">
+            <span class="stat-label">Luck</span>
+            <strong id="luckText">x1</strong>
+          </div>
+          <div class="goal-card">
+            <div class="goal-row">
+              <span id="rankText">Rank: Alley Cat</span>
+              <span id="goalText">$500 goal</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="goalProgress" class="progress-fill"></span>
+            </div>
+          </div>
+          <div class="event-card">
+            <span class="stat-label">Event</span>
+            <strong id="eventNameText">Cash Rain</strong>
+            <div class="event-row">
+              <span id="eventBonusText">Bonus money</span>
+              <span id="eventCountdownText">Next in 10:00</span>
+            </div>
+          </div>
+          <button id="rebirthButton" class="rebirth-button" type="button">
+            Rebirth for x1.5
+          </button>
+          <p id="messageText" class="message">Buy upgrades to build your cat money machine.</p>
+        </aside>
+
+        <section id="skinsPanel" class="skins-panel menu-panel is-hidden" aria-label="Cat skins">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">Milestone Skins</p>
+              <h2>Skins</h2>
+            </div>
+            <span id="skinCountText">0 / 9</span>
+          </div>
+          <div id="skinList" class="skin-list"></div>
+        </section>
+
+        <section id="upgradesPanel" class="shop-panel menu-panel is-hidden" aria-label="Upgrade shop">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">Upgrade Menu</p>
+              <h2>Shop</h2>
+            </div>
+            <span>Scroll for more</span>
+          </div>
+          <div id="upgradeList" class="upgrade-list"></div>
+        </section>
+
+        <section id="gamepassesPanel" class="gamepasses-panel menu-panel is-hidden" aria-label="Gamepasses shop">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">Fish Coin Shop</p>
+              <h2>Gamepasses</h2>
+            </div>
+            <span>Spend fish coins</span>
+          </div>
+          <div id="gamepassList" class="gamepass-list"></div>
+        </section>
+
+        <section id="achievementsPanel" class="achievements-panel menu-panel is-hidden" aria-label="Advancements">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">New Update</p>
+              <h2>Advancements</h2>
+            </div>
+            <span id="achievementCountText">0 / 0</span>
+          </div>
+          <div class="update-banner">
+            <h3>Mega Super Update</h3>
+            <p>More ranks, bigger suffixes, huge upgrades, stronger gamepasses, critical clicks, luck boosts, and giant advancements are now part of the climb.</p>
+          </div>
+          <div id="achievementList" class="achievement-list"></div>
+        </section>
+
+        <section id="testPanel" class="test-panel menu-panel is-hidden" aria-label="Test admin commands">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">Test Page</p>
+              <h2>Admin Commands</h2>
+            </div>
+            <div class="test-heading-actions">
+              <span id="testStatusText">Locked</span>
+              <button id="testCloseButton" class="secondary-button close-panel-button" type="button">Close</button>
+            </div>
+          </div>
+          <div id="testLogin" class="test-login">
+            <label for="testCodeInput">Enter code</label>
+            <div class="test-code-row">
+              <input id="testCodeInput" type="password" autocomplete="off" placeholder="Code">
+              <button id="testUnlockButton" class="secondary-button" type="button">Unlock</button>
+            </div>
+          </div>
+          <div id="testCommands" class="test-commands is-hidden">
+            <div class="test-command-card">
+              <label for="adminEventSelect">Activate event</label>
+              <select id="adminEventSelect"></select>
+              <button id="adminEventButton" class="buy-button" type="button">Activate</button>
+            </div>
+            <div class="test-command-card">
+              <label for="adminMoneyInput">Give money</label>
+              <input id="adminMoneyInput" type="text" value="1000000">
+              <button id="adminMoneyButton" class="buy-button" type="button">Give Money</button>
+            </div>
+            <div class="test-command-card">
+              <label for="adminFishInput">Give fish coins</label>
+              <input id="adminFishInput" type="text" value="1000">
+              <button id="adminFishButton" class="buy-button" type="button">Give Fish Coins</button>
+            </div>
+            <div class="test-command-card">
+              <label for="adminUpgradeSelect">Give upgrade</label>
+              <select id="adminUpgradeSelect"></select>
+              <button id="adminUpgradeButton" class="buy-button" type="button">Give Upgrade</button>
+            </div>
+            <div class="test-command-card">
+              <label for="adminGamepassSelect">Give gamepass</label>
+              <select id="adminGamepassSelect"></select>
+              <button id="adminGamepassButton" class="buy-button" type="button">Give Gamepass</button>
+            </div>
+            <div class="test-command-card">
+              <label for="adminAchievementSelect">Give advancement</label>
+              <select id="adminAchievementSelect"></select>
+              <button id="adminAchievementButton" class="buy-button" type="button">Give Advancement</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="fishCoinsPanel" class="fish-coins-panel menu-panel is-hidden" aria-label="Fish coin clicker">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow">Fish Coin Page</p>
+              <h2>Fish Coins</h2>
+            </div>
+            <span>Click the coin</span>
+          </div>
+          <div class="fish-coin-page">
+            <button id="fishCoinButton" class="big-fish-coin-button" type="button" aria-label="Earn fish coins">
+              <img src="assets/fish-coin.png" alt="">
+            </button>
+            <p>Click the fish coin to earn fish coins for gamepasses.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
